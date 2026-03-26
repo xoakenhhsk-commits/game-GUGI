@@ -1,0 +1,183 @@
+╔═══════════════════════════════════════════════════════════════╗
+║     🎮 STREET SELLER SIMULATOR - DEPLOYMENT GUIDE            ║
+║                  HƯỚNG DẪN DEPLOY VERCEL                      ║
+╚═══════════════════════════════════════════════════════════════╝
+
+┌───────────────────────────────────────────────────────────────┐
+│  📋 CHUẨN BỊ (2 PHÚT)                                          │
+└───────────────────────────────────────────────────────────────┘
+
+1. ✅ Cài Git: https://git-scm.com/download/win
+2. ✅ Cài Node.js: https://nodejs.org
+3. ✅ Tạo GitHub account: https://github.com
+4. ✅ Tạo Vercel account: https://vercel.com
+
+┌───────────────────────────────────────────────────────────────┐
+│  🚀 CÁCH 1: DÙNG SCRIPT TỰ ĐỘNG (DỄ NHẤT)                     │
+└───────────────────────────────────────────────────────────────┘
+
+Bước 1: Double-click file "deploy.bat"
+
+Bước 2: Tạo GitHub Repository
+   ┌────────────────────────────────────────┐
+   │ 1. Vào: https://github.com/new        │
+   │ 2. Tên: street-seller-simulator       │
+   │ 3. Public                              │
+   │ 4. Click "Create repository"          │
+   └────────────────────────────────────────┘
+
+Bước 3: Nhập URL khi script yêu cầu
+   Format: https://github.com/YOUR_USERNAME/street-seller-simulator.git
+
+Bước 4: Chờ script chạy xong (2-3 phút)
+
+✅ XONG! Game online tại: https://street-seller-simulator.vercel.app
+
+┌───────────────────────────────────────────────────────────────┐
+│  🚀 CÁCH 2: COMMAND LINE (CHO PRO)                           │
+└───────────────────────────────────────────────────────────────┘
+
+Mở Command Prompt và chạy:
+
+cd C:\Users\ADMIN\Desktop\gameGUGI
+
+# 1. Cài Vercel CLI
+npm install -g vercel
+
+# 2. Đẩy code lên GitHub
+git init
+git add .
+git commit -m "Deploy to Vercel"
+git remote add origin https://github.com/YOUR_USERNAME/street-seller-simulator.git
+git branch -M main
+git push -u origin main
+
+# 3. Deploy
+vercel login
+vercel --prod
+
+✅ XONG!
+
+┌───────────────────────────────────────────────────────────────┐
+│  🌐 CÁCH 3: VERCEL WEB UI (KHÔNG CẦN CLI)                    │
+└───────────────────────────────────────────────────────────────┘
+
+Bước 1: Push code lên GitHub (như Cách 2)
+
+Bước 2: Deploy trên Vercel
+   ┌────────────────────────────────────────┐
+   │ 1. Vào: https://vercel.com/new        │
+   │ 2. Login bằng GitHub                  │
+   │ 3. Chọn "Import Git Repository"       │
+   │ 4. Tìm repo "street-seller-simulator" │
+   │ 5. Click "Deploy"                     │
+   └────────────────────────────────────────┘
+
+Bước 3: Chờ 2-3 phút
+
+✅ XONG!
+
+┌───────────────────────────────────────────────────────────────┐
+│  📊 URL SAU KHI DEPLOY                                        │
+└───────────────────────────────────────────────────────────────┘
+
+🎮 Game URL:  https://your-project.vercel.app
+📡 API URL:   https://your-project.vercel.app/api
+📈 Dashboard: https://vercel.com/dashboard
+
+┌───────────────────────────────────────────────────────────────┐
+│  ✅ CHECKLIST SAU DEPLOY                                      │
+└───────────────────────────────────────────────────────────────┘
+
+[ ] Trang web load thành công
+[ ] Đăng nhập được
+[ ] Nút SELL hoạt động (ra tiền 💰)
+[ ] Shop mở được 🛍️
+[ ] Chuyển ngôn ngữ VI/EN được 🌍
+[ ] Mua đồ và trang bị 👕
+[ ] Multiplayer hoạt động 👥
+
+┌───────────────────────────────────────────────────────────────┐
+│  ⚠️ LỖI THƯỜNG GẶP & CÁCH SỬA                                │
+└───────────────────────────────────────────────────────────────┘
+
+❌ "git is not recognized"
+   → Cài Git: https://git-scm.com/download/win
+
+❌ "npm is not recognized"
+   → Cài Node.js: https://nodejs.org
+
+❌ "Permission denied" khi push
+   → Chạy: git config user.name "YourUsername"
+   → Chạy: git config user.email "your-email@gmail.com"
+
+❌ "Build failed" trên Vercel
+   → Xem logs trong Vercel dashboard
+   → Kiểm tra vercel.json và package.json
+
+❌ Game không save được
+   → Bình thường (save trong localStorage)
+   → Muốn save server: cần database online
+
+┌───────────────────────────────────────────────────────────────┐
+│  🔄 CẬP NHẬT GAME SAU NÀY                                     │
+└───────────────────────────────────────────────────────────────┘
+
+Mỗi lần sửa code:
+
+git add .
+git commit -m "Update: mô tả thay đổi"
+git push
+
+→ Vercel tự động deploy lại! (không cần làm gì thêm)
+
+┌───────────────────────────────────────────────────────────────┐
+│  📚 TÀI LIỆU HỖ TRỢ                                           │
+└───────────────────────────────────────────────────────────────┘
+
+📘 README-DEPLOY.md          → Hướng dẫn nhanh
+📗 HƯỚNG-DẪN-DEPLOY.md       → Chi tiết bằng tiếng Việt
+📙 DEPLOY-STEP-BY-STEP.md    → Từng bước cụ thể
+📕 DEPLOYMENT.md             → Technical guide
+📔 SUMMARY.md                → Project overview
+
+┌───────────────────────────────────────────────────────────────┐
+│  💡 MẸO HAY                                                   │
+└───────────────────────────────────────────────────────────────┘
+
+💰 Custom Domain:
+   → Vercel Dashboard → Settings → Domains
+   → Thêm domain của bạn (ví dụ: game-cua-ban.com)
+
+⚡ Tốc độ:
+   → Enable Edge Network trong Vercel
+   → Game sẽ load nhanh hơn 50%
+
+🌍 Nhiều người chơi:
+   → Deploy backend riêng trên Railway.app
+   → Dùng Supabase cho database
+
+┌───────────────────────────────────────────────────────────────┐
+│  🎯 QUICK START (SAO CHÉP & DÁN)                             │
+└───────────────────────────────────────────────────────────────┘
+
+# Mở Command Prompt và dán:
+
+cd C:\Users\ADMIN\Desktop\gameGUGI
+npm install -g vercel
+git init
+git add .
+git commit -m "Deploy"
+git remote add origin https://github.com/YOUR_USERNAME/street-seller-simulator.git
+git push -u origin main
+vercel login
+vercel --prod
+
+┌───────────────────────────────────────────────────────────────┐
+│  🎉 CHÚC BẠN DEPLOY THÀNH CÔNG!                               │
+└───────────────────────────────────────────────────────────────┘
+
+Cần hỗ trợ? Đọc file HƯỚNG-DẪN-DEPLOY.md
+
+Game được xây dựng với ❤️ tại Việt Nam
+🚀 Street Seller Simulator Online © 2024

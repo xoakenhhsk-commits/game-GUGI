@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>🛒 Street Seller Simulator Online</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loadingScreen" class="screen active">
+    <div class="loading-content">
+      <h1 class="game-title">🛒 Street Seller</h1>
+      <h2 class="game-subtitle">Mô Phỏng Bán Hàng Online</h2>
+      <div class="loading-spinner"></div>
+      <p class="loading-text">Đang tải game...</p>
+    </div>
+  </div>
+
+  <!-- Login Screen -->
+  <div id="loginScreen" class="screen">
+    <div class="login-container glass-panel">
+      <h1 class="game-title">🛒 Street Seller</h1>
+      <h2 class="game-subtitle">Mô Phỏng Bán Hàng Online</h2>
+      
+      <div class="login-form">
+        <div class="form-group">
+          <label for="playerName">Tên của bạn</label>
+          <input type="text" id="playerName" placeholder="Nhập tên của bạn" maxlength="20">
+        </div>
+        
+        <div class="form-group">
+          <label>Chọn Avatar</label>
+          <div class="avatar-selector">
+            <button class="avatar-option selected" data-avatar="seller" title="Người bán">🧑‍💼</button>
+            <button class="avatar-option" data-avatar="chef" title="Đầu bếp">👨‍🍳</button>
+            <button class="avatar-option" data-avatar="artist" title="Họa sĩ">🧑‍🎨</button>
+            <button class="avatar-option" data-avatar="student" title="Học sinh">🧑‍🎓</button>
+            <button class="avatar-option" data-avatar="worker" title="Công nhân">👷</button>
+            <button class="avatar-option" data-avatar="cool" title="Ngầu">😎</button>
+          </div>
+        </div>
+        
+        <div class="language-selector">
+          <button class="lang-btn active" data-lang="vi">🇻🇳 Tiếng Việt</button>
+          <button class="lang-btn" data-lang="en">🇺🇸 English</button>
+        </div>
+        
+        <button id="startBtn" class="btn-primary btn-large">
+          <span>🚀 Bắt Đầu Bán Hàng</span>
+        </button>
+      </div>
+      
+      <p class="login-note">Tham gia cùng hàng ngàn người bán trên toàn thế giới!</p>
+    </div>
+  </div>
+
+  <!-- Main Game Screen -->
+  <div id="gameScreen" class="screen">
+    <!-- Top Bar -->
+    <div class="top-bar glass-panel">
+      <div class="player-info">
+        <div class="player-avatar" id="playerAvatarDisplay">🧑‍💼</div>
+        <div class="player-details">
+          <span class="player-name" id="playerNameDisplay">Player</span>
+          <div class="level-bar-container">
+            <div class="level-bar" id="expBar"></div>
+          </div>
+          <span class="level-text">Cấp <span id="levelDisplay">1</span></span>
+        </div>
+      </div>
+      
+      <div class="stats-container">
+        <div class="stat-item money-stat">
+          <span class="stat-icon">💰</span>
+          <span class="stat-value" id="moneyDisplay">$0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">⚡</span>
+          <span class="stat-value" id="incomeDisplay">+$0/s</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">👆</span>
+          <span class="stat-value" id="clickPowerDisplay">+$0</span>
+        </div>
+      </div>
+      
+      <div class="top-bar-actions">
+        <button class="icon-btn" id="langToggleBtn" title="Ngôn ngữ">🇻🇳</button>
+        <button class="icon-btn" id="saveBtn" title="Lưu game">💾</button>
+        <button class="icon-btn" id="settingsBtn" title="Cài đặt">⚙️</button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="game-content">
+      <!-- Left Sidebar -->
+      <div class="sidebar left-sidebar glass-panel">
+        <nav class="nav-menu">
+          <button class="nav-btn active" data-panel="game">🏪 Game</button>
+          <button class="nav-btn" data-panel="shop">🛍️ Shop</button>
+          <button class="nav-btn" data-panel="quests">📋 Nhiệm vụ</button>
+          <button class="nav-btn" data-panel="maps">🗺️ Bản đồ</button>
+          <button class="nav-btn" data-panel="leaderboard">🏆 Xếp hạng</button>
+          <button class="nav-btn" data-panel="inventory">🎒 Túi đồ</button>
+        </nav>
+        
+        <!-- Mini Leaderboard -->
+        <div class="mini-leaderboard">
+          <h3>🏆 Top Người Bán</h3>
+          <div id="miniLeaderboardList"></div>
+        </div>
+      </div>
+
+      <!-- Center Game Area -->
+      <div class="main-area">
+        <!-- Game Panel -->
+        <div class="panel game-panel active" id="gamePanel">
+          <div class="map-container" id="mapContainer">
+            <div class="map-background" id="mapBackground"></div>
+            
+            <!-- Player Character -->
+            <div class="player-character" id="playerCharacter">
+              <div class="character-avatar" id="characterAvatar">🧑‍💼</div>
+              <div class="character-name" id="characterName">Bạn</div>
+            </div>
+            
+            <!-- Sell Button (Main Click Area) -->
+            <button class="sell-button" id="sellButton">
+              <span class="sell-icon">💰</span>
+              <span class="sell-text">BÁN!</span>
+            </button>
+            
+            <!-- NPCs Container -->
+            <div class="npcs-container" id="npcsContainer"></div>
+            
+            <!-- Other Players -->
+            <div class="players-container" id="playersContainer"></div>
+            
+            <!-- Floating Text Container -->
+            <div class="floating-text-container" id="floatingTextContainer"></div>
+          </div>
+          
+          <!-- Chat/Message Area -->
+          <div class="chat-container glass-panel">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input-container">
+              <input type="text" id="chatInput" placeholder="Nhập tin nhắn..." maxlength="100">
+              <button id="chatSendBtn" class="btn-small">Gửi</button>
+              <button id="emoteBtn" class="btn-small">😊</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop Panel -->
+        <div class="panel shop-panel" id="shopPanel">
+          <h2>🛍️ Cửa Hàng</h2>
+          <div class="shop-tabs">
+            <button class="shop-tab active" data-category="upgrades">⬆️ Nâng cấp</button>
+            <button class="shop-tab" data-category="clothing">👕 Quần áo</button>
+            <button class="shop-tab" data-category="accessories">💎 Phụ kiện</button>
+          </div>
+          <div class="shop-items" id="shopItems"></div>
+          
+          <!-- Payment Simulation -->
+          <div class="payment-section glass-panel">
+            <h3>💳 Mua Xu</h3>
+            <div class="payment-options">
+              <button class="payment-option" data-amount="100" data-price="1">
+                <span class="coins">100 🪙</span>
+                <span class="price">₫10,000</span>
+              </button>
+              <button class="payment-option" data-amount="600" data-price="5">
+                <span class="coins">600 🪙</span>
+                <span class="price">₫50,000</span>
+              </button>
+              <button class="payment-option" data-amount="1500" data-price="10">
+                <span class="coins">1500 🪙</span>
+                <span class="price">₫100,000</span>
+              </button>
+              <button class="payment-option" data-amount="5000" data-price="25">
+                <span class="coins">5000 🪙</span>
+                <span class="price">₫250,000</span>
+              </button>
+            </div>
+            <p class="payment-note">⚠️ Đây là mô phỏng - không thanh toán thật!</p>
+          </div>
+        </div>
+
+        <!-- Quests Panel -->
+        <div class="panel quests-panel" id="questsPanel">
+          <h2>📋 Nhiệm Vụ</h2>
+          <div class="quest-filters">
+            <button class="quest-filter active" data-filter="active">Đang làm</button>
+            <button class="quest-filter" data-filter="completed">Hoàn thành</button>
+            <button class="quest-filter" data-filter="available">Sẵn sàng</button>
+          </div>
+          <div class="quests-list" id="questsList"></div>
+        </div>
+
+        <!-- Maps Panel -->
+        <div class="panel maps-panel" id="mapsPanel">
+          <h2>🗺️ Chọn Khu Vực</h2>
+          <div class="maps-grid" id="mapsGrid"></div>
+        </div>
+
+        <!-- Leaderboard Panel -->
+        <div class="panel leaderboard-panel" id="leaderboardPanel">
+          <h2>🏆 Bảng Xếp Hạng</h2>
+          <div class="leaderboard-filters">
+            <button class="lb-filter active" data-type="money">💰 Giàu nhất</button>
+            <button class="lb-filter" data-type="level">⭐ Cấp độ</button>
+            <button class="lb-filter" data-type="earned">💵 Tổng kiếm</button>
+          </div>
+          <div class="leaderboard-list" id="leaderboardList"></div>
+        </div>
+
+        <!-- Inventory Panel -->
+        <div class="panel inventory-panel" id="inventoryPanel">
+          <h2>🎒 Túi Đồ</h2>
+          <div class="inventory-tabs">
+            <button class="inv-tab active" data-type="all">Tất cả</button>
+            <button class="inv-tab" data-type="upgrade">Nâng cấp</button>
+            <button class="inv-tab" data-type="clothing">Quần áo</button>
+            <button class="inv-tab" data-type="accessory">Phụ kiện</button>
+          </div>
+          <div class="inventory-items" id="inventoryItems"></div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar -->
+      <div class="sidebar right-sidebar glass-panel">
+        <!-- Online Players -->
+        <div class="online-players">
+          <h3>🌐 Online (<span id="onlineCount">0</span>)</h3>
+          <div class="online-players-list" id="onlinePlayersList"></div>
+        </div>
+        
+        <!-- Current Map Info -->
+        <div class="map-info">
+          <h3>📍 Khu Vực Hiện Tại</h3>
+          <div class="map-info-content" id="mapInfoContent">
+            <span class="map-name" id="currentMapName">Đường phố</span>
+            <span class="map-multiplier">x<span id="currentMapMultiplier">1</span> thu nhập</span>
+          </div>
+        </div>
+        
+        <!-- Stats Summary -->
+        <div class="stats-summary">
+          <h3>📊 Thống Kê</h3>
+          <div class="stat-row">
+            <span>Tổng click:</span>
+            <span id="totalClicks">0</span>
+          </div>
+          <div class="stat-row">
+            <span>Tổng kiếm được:</span>
+            <span id="totalEarned">$0</span>
+          </div>
+          <div class="stat-row">
+            <span>Thời gian chơi:</span>
+            <span id="playTime">0p</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emote Selector -->
+  <div id="emoteSelector" class="emote-selector hidden">
+    <button class="emote-btn" data-emote="👋">👋</button>
+    <button class="emote-btn" data-emote="👍">👍</button>
+    <button class="emote-btn" data-emote="❤️">❤️</button>
+    <button class="emote-btn" data-emote="😂">😂</button>
+    <button class="emote-btn" data-emote="😮">😮</button>
+    <button class="emote-btn" data-emote="🤔">🤔</button>
+    <button class="emote-btn" data-emote="🎉">🎉</button>
+    <button class="emote-btn" data-emote="💰">💰</button>
+  </div>
+
+  <!-- Notification Toast -->
+  <div id="notificationToast" class="notification-toast"></div>
+
+  <!-- Level Up Modal -->
+  <div id="levelUpModal" class="modal hidden">
+    <div class="modal-content glass-panel">
+      <h2>🎉 Lên Cấp!</h2>
+      <p class="level-up-text">Bạn đã đạt Cấp <span id="newLevel">2</span>!</p>
+      <div class="level-up-rewards">
+        <p>+<span id="levelUpExp">10</span> EXP thưởng</p>
+      </div>
+      <button class="btn-primary" id="levelUpContinueBtn">Tiếp tục</button>
+    </div>
+  </div>
+
+  <!-- Quest Complete Modal -->
+  <div id="questCompleteModal" class="modal hidden">
+    <div class="modal-content glass-panel">
+      <h2>✅ Hoàn Thành Nhiệm Vụ!</h2>
+      <p class="quest-name" id="completedQuestName">Tên nhiệm vụ</p>
+      <div class="quest-rewards">
+        <p>💰 +$<span id="questMoneyReward">0</span></p>
+        <p>⭐ +<span id="questExpReward">0</span> EXP</p>
+      </div>
+      <button class="btn-primary" id="questCompleteContinueBtn">Tuyệt vời!</button>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-content glass-panel">
+      <h2>⚙️ Cài Đặt</h2>
+      <div class="settings-options">
+        <div class="setting-row">
+          <label>Âm thanh</label>
+          <input type="checkbox" id="soundToggle" checked>
+        </div>
+        <div class="setting-row">
+          <label>Tự động lưu</label>
+          <input type="checkbox" id="autoSaveToggle" checked>
+        </div>
+        <div class="setting-row">
+          <label>Khoảng thời gian lưu</label>
+          <select id="autoSaveInterval">
+            <option value="10">10 giây</option>
+            <option value="30">30 giây</option>
+            <option value="60">1 phút</option>
+          </select>
+        </div>
+      </div>
+      <div class="settings-actions">
+        <button class="btn-danger" id="resetGameBtn">Xóa tiến trình</button>
+        <button class="btn-primary" id="closeSettingsBtn">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

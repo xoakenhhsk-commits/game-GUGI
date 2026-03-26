@@ -1,0 +1,103 @@
+╔══════════════════════════════════════════════════════════════════╗
+║          🎮 STREET SELLER SIMULATOR ONLINE                       ║
+║                    ĐÃ SẴN SÀNG DEPLOY!                           ║
+╚══════════════════════════════════════════════════════════════════╝
+
+📁 FILES ĐÃ TẠO:
+═══════════════════════════════════════════════════════════════════
+
+✅ deploy.bat              → Script tự động deploy (1 click)
+✅ README-DEPLOY.md        → Hướng dẫn nhanh
+✅ HƯỚNG-DẪN-DEPLOY.md     → Chi tiết bằng tiếng Việt
+✅ DEPLOY-STEP-BY-STEP.md  → Từng bước cụ thể
+✅ DEPLOY-QUICK-GUIDE.txt  → Quick reference
+✅ DEPLOY-CHECKLIST.md     → Checklist đầy đủ
+✅ vercel.json             → Cấu hình Vercel
+✅ package.json            → Node.js dependencies
+✅ .gitignore              → Loại bỏ file không cần thiết
+
+🚀 DEPLOY NGAY (3 CÁCH):
+═══════════════════════════════════════════════════════════════════
+
+CÁCH 1: SCRIPT TỰ ĐỘNG (DỄ NHẤT - 1 CLICK)
+───────────────────────────────────────────
+Double-click: deploy.bat
+
+Làm theo hướng dẫn → Xong trong 3 phút!
+
+
+CÁCH 2: COMMAND LINE (CHO PRO)
+──────────────────────────────
+cd C:\Users\ADMIN\Desktop\gameGUGI
+npm install -g vercel
+git init
+git add .
+git commit -m "Deploy"
+git remote add origin https://github.com/YOUR_USERNAME/street-seller-simulator.git
+git push -u origin main
+vercel login
+vercel --prod
+
+
+CÁCH 3: VERCEL WEB UI (KHÔNG CẦN CLI)
+────────────────────────────────────
+1. Push code lên GitHub (như Cách 2)
+2. Vào https://vercel.com/new
+3. Login GitHub
+4. Import repository
+5. Click Deploy
+
+📱 SAU KHI DEPLOY:
+═══════════════════════════════════════════════════════════════════
+
+Game URL:  https://your-project.vercel.app
+API URL:   https://your-project.vercel.app/api
+Dashboard: https://vercel.com/dashboard
+
+✅ CHECKLIST:
+═══════════════════════════════════════════════════════════════════
+
+[ ] Git đã cài
+[ ] Node.js đã cài
+[ ] GitHub account đã tạo
+[ ] Vercel account đã tạo
+[ ] Code đã push lên GitHub
+[ ] Deploy trên Vercel thành công
+[ ] Game hoạt động
+[ ] Mọi người có thể truy cập
+
+🎯 TÍNH NĂNG GAME:
+═══════════════════════════════════════════════════════════════════
+
+🌍 Ngôn ngữ:      Tiếng Việt + English
+👕 Trang phục:    18+ items (áo, mũ, kính, v.v.)
+🗺️ Maps:          4 khu vực (Street, Night Market, City, Mall)
+💰 Earn:          Idle income + Click selling
+👥 Multiplayer:   Real-time online players
+📊 Leaderboard:   Top richest sellers
+🎒 Inventory:     Quản lý trang phục
+⚙️ Settings:      Auto-save, sound, language
+
+🛠️ HỖ TRỢ:
+═══════════════════════════════════════════════════════════════════
+
+Cần giúp đỡ? Đọc file:
+📘 README-DEPLOY.md          → Bắt đầu nhanh
+📗 HƯỚNG-DẪN-DEPLOY.md       → Chi tiết nhất
+📙 DEPLOY-CHECKLIST.md       → Không bỏ sót bước
+
+⚠️ LỖI THƯỜNG GẶP:
+═══════════════════════════════════════════════════════════════════
+
+"git is not recognized"     → Cài Git
+"npm is not recognized"     → Cài Node.js
+"Permission denied"         → git config user.name/email
+"Build failed"              → Xem Vercel logs
+
+🎉 CHÚC BẠN DEPLOY THÀNH CÔNG!
+═══════════════════════════════════════════════════════════════════
+
+Game được xây dựng với ❤️ tại Việt Nam
+🚀 Street Seller Simulator Online © 2024
+
+P/S: Sau khi deploy xong, nhớ share URL cho bạn bè cùng chơi nhé! 🎮
