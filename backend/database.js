@@ -80,7 +80,7 @@ class GameDatabase {
   createPlayer(name, avatar = 'default') {
     const id = uuidv4();
     const player = {
-      id, name, avatar, money: 100, exp: 0, level: 1, totalEarned: 0, totalClicks: 0,
+      id, name, avatar, money: 100, coins: 0, exp: 0, level: 1, totalEarned: 0, totalClicks: 0,
       currentMap: 'street', incomePerSecond: 1, clickPower: 1, npcSpawnRate: 1,
       inventory: [], equippedItems: [], quests: [], completedQuests: [],
       createdAt: Date.now(), updatedAt: Date.now()
@@ -101,8 +101,8 @@ class GameDatabase {
   updatePlayer(id, updates) {
     const player = this.data.players.find(p => p.id === id);
     if (!player) return null;
-    const allowedFields = ['name', 'avatar', 'money', 'exp', 'level', 'totalEarned', 'totalClicks', 
-                          'currentMap', 'incomePerSecond', 'clickPower', 'npcSpawnRate', 
+    const allowedFields = ['name', 'avatar', 'money', 'coins', 'exp', 'level', 'totalEarned', 'totalClicks',
+                          'currentMap', 'incomePerSecond', 'clickPower', 'npcSpawnRate',
                           'inventory', 'equippedItems', 'quests', 'completedQuests'];
     for (const [key, value] of Object.entries(updates)) {
       if (allowedFields.includes(key)) player[key] = value;
@@ -112,11 +112,36 @@ class GameDatabase {
     return this.getPlayer(id);
   }
 
-  getLeaderboard(limit = 10) {
-    return [...this.data.players]
-      .sort((a, b) => b.money - a.money)
+  getLeaderboard(limit = 10, sortBy = 'money') {
+    let sortedPlayers = [...this.data.players];
+    
+    // Sort based on the specified criteria
+    switch (sortBy) {
+      case 'coins':
+        sortedPlayers.sort((a, b) => (b.coins || 0) - (a.coins || 0));
+        break;
+      case 'level':
+        sortedPlayers.sort((a, b) => b.level - a.level);
+        break;
+      case 'totalEarned':
+        sortedPlayers.sort((a, b) => b.totalEarned - a.totalEarned);
+        break;
+      default:
+        sortedPlayers.sort((a, b) => b.money - a.money);
+    }
+    
+    return sortedPlayers
       .slice(0, limit)
-      .map((p, i) => ({ rank: i + 1, id: p.id, name: p.name, avatar: p.avatar, money: p.money, level: p.level, totalEarned: p.totalEarned }));
+      .map((p, i) => ({ 
+        rank: i + 1, 
+        id: p.id, 
+        name: p.name, 
+        avatar: p.avatar, 
+        money: p.money, 
+        coins: p.coins || 0,
+        level: p.level, 
+        totalEarned: p.totalEarned 
+      }));
   }
 
   getAllPlayers() { return this.data.players; }

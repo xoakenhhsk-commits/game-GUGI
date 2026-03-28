@@ -67,18 +67,25 @@
       <div class="player-info">
         <div class="player-avatar" id="playerAvatarDisplay">🧑‍💼</div>
         <div class="player-details">
-          <span class="player-name" id="playerNameDisplay">Player</span>
+          <div class="player-name-row">
+            <span class="player-name" id="playerNameDisplay">Player</span>
+            <span class="level-badge" id="levelBadge">Lv.1</span>
+          </div>
           <div class="level-bar-container">
             <div class="level-bar" id="expBar"></div>
           </div>
-          <span class="level-text">Cấp <span id="levelDisplay">1</span></span>
+          <span class="level-text">EXP: <span id="expDisplay">0</span>/<span id="expNeeded">100</span></span>
         </div>
       </div>
       
       <div class="stats-container">
         <div class="stat-item money-stat">
-          <span class="stat-icon">💰</span>
+          <span class="stat-icon">💵</span>
           <span class="stat-value" id="moneyDisplay">$0</span>
+        </div>
+        <div class="stat-item coins-stat">
+          <span class="stat-icon">🪙</span>
+          <span class="stat-value" id="coinsDisplay">0</span>
         </div>
         <div class="stat-item">
           <span class="stat-icon">⚡</span>
@@ -164,6 +171,7 @@
             <button class="shop-tab active" data-category="upgrades">⬆️ Nâng cấp</button>
             <button class="shop-tab" data-category="clothing">👕 Quần áo</button>
             <button class="shop-tab" data-category="accessories">💎 Phụ kiện</button>
+            <button class="shop-tab" data-category="redemption">🎁 Đổi Quà</button>
           </div>
           <div class="shop-items" id="shopItems"></div>
           
@@ -214,6 +222,7 @@
           <h2>🏆 Bảng Xếp Hạng</h2>
           <div class="leaderboard-filters">
             <button class="lb-filter active" data-type="money">💰 Giàu nhất</button>
+            <button class="lb-filter" data-type="coins">🪙 Nhiều xu nhất</button>
             <button class="lb-filter" data-type="level">⭐ Cấp độ</button>
             <button class="lb-filter" data-type="earned">💵 Tổng kiếm</button>
           </div>
@@ -287,7 +296,7 @@
 
   <!-- Level Up Modal -->
   <div id="levelUpModal" class="modal hidden">
-    <div class="modal-content glass-panel">
+    <div class="modal-content glass-panel level-up">
       <h2>🎉 Lên Cấp!</h2>
       <p class="level-up-text">Bạn đã đạt Cấp <span id="newLevel">2</span>!</p>
       <div class="level-up-rewards">
@@ -299,7 +308,7 @@
 
   <!-- Quest Complete Modal -->
   <div id="questCompleteModal" class="modal hidden">
-    <div class="modal-content glass-panel">
+    <div class="modal-content glass-panel quest-complete">
       <h2>✅ Hoàn Thành Nhiệm Vụ!</h2>
       <p class="quest-name" id="completedQuestName">Tên nhiệm vụ</p>
       <div class="quest-rewards">

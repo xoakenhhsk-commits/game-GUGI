@@ -214,8 +214,9 @@ io.on('connection', (socket) => {
     }
   });
 
-  socket.on('leaderboard:request', () => {
-    const leaderboard = db.getLeaderboard();
+  socket.on('leaderboard:request', (data) => {
+    const sortBy = data?.sortBy || 'money';
+    const leaderboard = db.getLeaderboard(50, sortBy);
     socket.emit('leaderboard:data', leaderboard);
   });
 

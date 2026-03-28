@@ -43,6 +43,7 @@ const gameState = {
     name: '',
     avatar: 'default',
     money: 100,
+    coins: 0,
     exp: 0,
     level: 1,
     totalEarned: 0,
@@ -208,7 +209,10 @@ function connectToServer() {
     console.log('Joined game:', data);
     gameState.player = { ...gameState.player, ...data.player };
     updateUI();
-    requestLeaderboard();
+    // Get current active leaderboard filter
+    const activeFilter = document.querySelector('.lb-filter.active');
+    const sortBy = activeFilter?.dataset?.type || 'money';
+    requestLeaderboard(sortBy);
   });
   
   gameState.socket.on('player:saved', (data) => {
@@ -298,6 +302,7 @@ function savePlayerData() {
   if (gameState.socket && gameState.isConnected) {
     gameState.socket.emit('player:save', {
       money: gameState.player.money,
+      coins: gameState.player.coins,
       exp: gameState.player.exp,
       level: gameState.player.level,
       totalEarned: gameState.player.totalEarned,
@@ -315,9 +320,9 @@ function savePlayerData() {
   Storage.save();
 }
 
-function requestLeaderboard() {
+function requestLeaderboard(sortBy = 'money') {
   if (gameState.socket && gameState.isConnected) {
-    gameState.socket.emit('leaderboard:request');
+    gameState.socket.emit('leaderboard:request', { sortBy });
   }
 }
 
@@ -530,6 +535,16 @@ function clickSell() {
 function addMoney(amount) {
   gameState.player.money += amount;
   gameState.player.totalEarned += amount;
+  
+  // Award coins based on money earned (10% conversion rate)
+  const coinsEarned = Math.floor(amount * 0.1);
+  if (coinsEarned > 0) {
+    addCoins(coinsEarned);
+  }
+}
+
+function addCoins(amount) {
+  gameState.player.coins += amount;
 }
 
 function addExp(amount) {
@@ -688,7 +703,7 @@ function claimQuestReward(quest) {
 function initShop() {
   const lang = window.i18n?.currentLang() || 'vi';
   const isVi = lang === 'vi';
-  
+
   gameState.shopItems = [
     // Income upgrades
     { id: 'better_sign', name: isVi ? 'Biển hiệu tốt' : 'Better Sign', type: 'upgrade', description: isVi ? '+1 thu nhập/giây' : '+1 income/sec', price: 50, effect: 'incomePerSecond', effectValue: 1, category: 'upgrades', icon: '📋' },
@@ -727,7 +742,18 @@ function initShop() {
     { id: 'backpack', name: isVi ? 'Balo' : 'Backpack', type: 'cosmetic', description: isVi ? 'Tiện dụng' : 'Practical', price: 180, category: 'accessories', icon: '🎒' },
     { id: 'necklace', name: isVi ? 'Dây chuyền' : 'Necklace', type: 'cosmetic', description: isVi ? 'Tỏa sáng' : 'Shine bright', price: 500, category: 'accessories', icon: '📿' },
     { id: 'bow_tie', name: isVi ? 'Nơ cổ' : 'Bow Tie', type: 'cosmetic', description: isVi ? 'Quý ông' : 'Gentleman', price: 220, category: 'accessories', icon: '🎀' },
-    { id: 'scarf', name: isVi ? 'Khăn choàng' : 'Scarf', type: 'cosmetic', description: isVi ? 'Thời trang' : 'Fashionable', price: 160, category: 'accessories', icon: '🧣' }
+    { id: 'scarf', name: isVi ? 'Khăn choàng' : 'Scarf', type: 'cosmetic', description: isVi ? 'Thời trang' : 'Fashionable', price: 160, category: 'accessories', icon: '🧣' },
+
+    // REDEMPTION ITEMS - Special items that can only be bought with coins
+    { id: 'rare_skin_gold', name: isVi ? '🌟 Skin Vàng Hiếm' : '🌟 Rare Gold Skin', type: 'redemption', description: isVi ? 'Skin đặc biệt - Chỉ đổi bằng xu' : 'Special skin - Coins only', price: 500, coinPrice: 500, category: 'redemption', icon: '🌟', currency: 'coins' },
+    { id: 'rare_skin_diamond', name: isVi ? '💎 Skin Kim Cương' : '💎 Diamond Skin', type: 'redemption', description: isVi ? 'Skin kim cương cao cấp' : 'Premium diamond skin', price: 1000, coinPrice: 1000, category: 'redemption', icon: '💎', currency: 'coins' },
+    { id: 'rare_skin_crystal', name: isVi ? '🔮 Skin Pha Lê' : '🔮 Crystal Skin', type: 'redemption', description: isVi ? 'Skin pha lê huyền bí' : 'Mysterious crystal skin', price: 750, coinPrice: 750, category: 'redemption', icon: '🔮', currency: 'coins' },
+    { id: 'rare_skin_rainbow', name: isVi ? '🌈 Skin Cầu Vồng' : '🌈 Rainbow Skin', type: 'redemption', description: isVi ? 'Skin cầu vồng rực rỡ' : 'Vibrant rainbow skin', price: 1500, coinPrice: 1500, category: 'redemption', icon: '🌈', currency: 'coins' },
+    { id: 'mega_income_boost', name: isVi ? '🚀 Tăng Thu Nhập Khổng Lồ' : '🚀 Mega Income Boost', type: 'redemption', description: isVi ? '+50 thu nhập/giây' : '+50 income/sec', price: 10000, coinPrice: 2000, category: 'redemption', icon: '🚀', effect: 'incomePerSecond', effectValue: 50, currency: 'coins' },
+    { id: 'mega_click_boost', name: isVi ? '💪 Tăng Sức Mạnh Click' : '💪 Mega Click Boost', type: 'redemption', description: isVi ? '+20 sức mạnh click' : '+20 click power', price: 5000, coinPrice: 1000, category: 'redemption', icon: '💪', effect: 'clickPower', effectValue: 20, currency: 'coins' },
+    { id: 'legendary_crown', name: isVi ? '👑 Vương Miện Huyền Thoại' : '👑 Legendary Crown', type: 'redemption', description: isVi ? 'Biểu tượng đẳng cấp' : 'Symbol of legend', price: 2000, coinPrice: 2000, category: 'redemption', icon: '👑', currency: 'coins' },
+    { id: 'magic_wand', name: isVi ? '🪄 Đũa Phép Thuật' : '🪄 Magic Wand', type: 'redemption', description: isVi ? 'Phép màu cho việc bán hàng' : 'Magic for selling', price: 1200, coinPrice: 1200, category: 'redemption', icon: '🪄', currency: 'coins' },
+    { id: 'treasure_chest', name: isVi ? '📦 Rương Báu Vật' : '📦 Treasure Chest', type: 'redemption', description: isVi ? 'Chứa phần thưởng ngẫu nhiên' : 'Contains random rewards', price: 500, coinPrice: 500, category: 'redemption', icon: '📦', currency: 'coins' }
   ];
 
   renderShop('upgrades');
@@ -736,9 +762,9 @@ function initShop() {
 function buyItem(itemId) {
   const item = gameState.shopItems.find(i => i.id === itemId);
   if (!item) return;
-  
+
   // Check if already owned (for cosmetics)
-  if (item.type === 'cosmetic') {
+  if (item.type === 'cosmetic' || item.type === 'redemption') {
     const owned = gameState.player.inventory.find(i => i.itemId === itemId);
     if (owned) {
       showNotification('Already owned!', 'error');
@@ -746,29 +772,38 @@ function buyItem(itemId) {
       return;
     }
   }
-  
-  if (gameState.player.money < item.price) {
-    showNotification('Not enough money!', 'error');
+
+  // Check currency type (coins or money)
+  const useCoins = item.currency === 'coins';
+  const currency = useCoins ? item.coinPrice : item.price;
+  const playerCurrency = useCoins ? gameState.player.coins : gameState.player.money;
+
+  if (playerCurrency < currency) {
+    showNotification(`Not enough ${useCoins ? 'coins' : 'money'}!`, 'error');
     soundManager.playError();
     return;
   }
-  
+
   // Purchase
-  gameState.player.money -= item.price;
+  if (useCoins) {
+    gameState.player.coins -= item.coinPrice;
+  } else {
+    gameState.player.money -= item.price;
+  }
   soundManager.playPurchase();
-  
-  if (item.type === 'upgrade') {
+
+  if (item.type === 'upgrade' || item.type === 'redemption') {
     // Apply upgrade effect
     if (item.effect) {
       gameState.player[item.effect] += item.effectValue;
     }
-    
+
     // Add to inventory (for tracking purchases)
     const existing = gameState.player.inventory.find(i => i.itemId === itemId);
     if (existing) {
       existing.count++;
     } else {
-      gameState.player.inventory.push({ itemId, count: 1, type: item.type, category: item.category });
+      gameState.player.inventory.push({ itemId, count: 1, type: item.type, category: item.category, name: item.name, icon: item.icon });
     }
   } else if (item.type === 'cosmetic') {
     // Add cosmetic to inventory
@@ -781,7 +816,7 @@ function buyItem(itemId) {
       icon: item.icon
     });
   }
-  
+
   showNotification(`Purchased ${item.name}!`, 'success');
   renderShop(document.querySelector('.shop-tab.active')?.dataset?.category || 'upgrades');
   renderInventory();
@@ -886,21 +921,26 @@ function updateUI() {
   // Player info
   document.getElementById('playerNameDisplay').textContent = gameState.player.name;
   document.getElementById('levelDisplay').textContent = gameState.player.level;
+  document.getElementById('levelBadge').textContent = `Lv.${gameState.player.level}`;
   document.getElementById('moneyDisplay').textContent = formatMoney(gameState.player.money);
+  document.getElementById('coinsDisplay').textContent = formatNumber(gameState.player.coins);
   document.getElementById('incomeDisplay').textContent = `+${formatMoney(gameState.player.incomePerSecond)}/s`;
   document.getElementById('clickPowerDisplay').textContent = `+${formatMoney(gameState.player.clickPower)}`;
-  
+
   // EXP bar
-  const expPercent = getExpProgress(gameState.player.exp, gameState.player.level);
+  const expNeeded = getExpForLevel(gameState.player.level);
+  const expPercent = (gameState.player.exp / expNeeded) * 100;
   document.getElementById('expBar').style.width = expPercent + '%';
-  
+  document.getElementById('expDisplay').textContent = Math.floor(gameState.player.exp);
+  document.getElementById('expNeeded').textContent = Math.floor(expNeeded);
+
   // Stats
   document.getElementById('totalClicks').textContent = formatNumber(gameState.player.totalClicks);
   document.getElementById('totalEarned').textContent = formatMoney(gameState.player.totalEarned);
-  
+
   const playTime = Math.floor((Date.now() - gameState.playStartTime) / 60000);
   document.getElementById('playTime').textContent = playTime + 'm';
-  
+
   // Update avatar
   updatePlayerAvatar();
 }
@@ -942,31 +982,34 @@ function updatePlayerAvatar() {
 function renderShop(category) {
   const container = document.getElementById('shopItems');
   container.innerHTML = '';
-  
+
   const items = gameState.shopItems.filter(i => i.category === category);
-  
+
   for (const item of items) {
     const owned = gameState.player.inventory.find(i => i.itemId === item.id);
-    const canAfford = gameState.player.money >= item.price;
-    
+    const useCoins = item.currency === 'coins';
+    const currency = useCoins ? item.coinPrice : item.price;
+    const playerCurrency = useCoins ? gameState.player.coins : gameState.player.money;
+    const canAfford = playerCurrency >= currency;
+
     const el = document.createElement('div');
-    el.className = `shop-item ${owned ? 'owned' : ''}`;
+    el.className = `shop-item ${owned ? 'owned' : ''} ${item.type === 'redemption' ? 'redemption-item' : ''}`;
     el.innerHTML = `
       <div class="shop-item-icon">${item.icon || '📦'}</div>
       <div class="shop-item-name">${item.name}</div>
       <div class="shop-item-description">${item.description}</div>
       <div class="shop-item-price">
-        <span>💰 ${formatMoney(item.price)}</span>
+        <span>${useCoins ? '🪙' : '💰'} ${formatNumber(currency)}</span>
         <button ${!canAfford || owned ? 'disabled' : ''}>
-          ${owned ? 'Owned' : 'Buy'}
+          ${owned ? 'Owned' : (useCoins ? 'Redeem' : 'Buy')}
         </button>
       </div>
     `;
-    
+
     if (!owned) {
       el.querySelector('button').addEventListener('click', () => buyItem(item.id));
     }
-    
+
     container.appendChild(el);
   }
 }
@@ -1094,7 +1137,7 @@ function renderInventory(filter = 'all') {
 function renderLeaderboard(leaderboard) {
   const container = document.getElementById('leaderboardList');
   container.innerHTML = '';
-  
+
   const avatars = {
     'seller': '🧑‍💼',
     'chef': '👨‍🍳',
@@ -1104,11 +1147,36 @@ function renderLeaderboard(leaderboard) {
     'cool': '😎',
     'default': '🧑‍💼'
   };
-  
+
+  // Get current filter type
+  const activeFilter = document.querySelector('.lb-filter.active');
+  const filterType = activeFilter?.dataset?.type || 'money';
+
   for (const entry of leaderboard) {
     const isTop3 = entry.rank <= 3;
     const rankClass = entry.rank === 1 ? 'gold' : entry.rank === 2 ? 'silver' : entry.rank === 3 ? 'bronze' : '';
+
+    let valueDisplay;
+    let valueIcon;
     
+    switch (filterType) {
+      case 'coins':
+        valueDisplay = formatNumber(entry.coins || 0);
+        valueIcon = '🪙';
+        break;
+      case 'level':
+        valueDisplay = entry.level;
+        valueIcon = '⭐';
+        break;
+      case 'earned':
+        valueDisplay = formatMoney(entry.totalEarned || 0);
+        valueIcon = '💵';
+        break;
+      default:
+        valueDisplay = formatMoney(entry.money);
+        valueIcon = '💰';
+    }
+
     const el = document.createElement('div');
     el.className = `lb-entry ${isTop3 ? 'top-3' : ''}`;
     el.innerHTML = `
@@ -1118,9 +1186,9 @@ function renderLeaderboard(leaderboard) {
         <div class="lb-name">${entry.name}</div>
         <div class="lb-level">Level ${entry.level}</div>
       </div>
-      <span class="lb-value">${formatMoney(entry.money)}</span>
+      <span class="lb-value">${valueIcon} ${valueDisplay}</span>
     `;
-    
+
     container.appendChild(el);
   }
 }
@@ -1363,7 +1431,10 @@ function setupEventListeners() {
     filter.addEventListener('click', () => {
       document.querySelectorAll('.lb-filter').forEach(f => f.classList.remove('active'));
       filter.classList.add('active');
-      requestLeaderboard();
+      // Request leaderboard with new sort type
+      if (gameState.socket && gameState.isConnected) {
+        gameState.socket.emit('leaderboard:request', { sortBy: filter.dataset.type });
+      }
     });
   });
   

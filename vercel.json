@@ -3,7 +3,7 @@
   "name": "street-seller-simulator",
   "builds": [
     {
-      "src": "backend/server.js",
+      "src": "backend/api/index.js",
       "use": "@vercel/node"
     },
     {
@@ -14,11 +14,7 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "backend/server.js"
-    },
-    {
-      "src": "/socket.io/(.*)",
-      "dest": "backend/server.js"
+      "dest": "backend/api/index.js"
     },
     {
       "src": "/css/(.*)",
@@ -40,5 +36,6 @@
   "outputDirectory": "frontend",
   "env": {
     "NODE_ENV": "production"
-  }
+  },
+  "regions": ["sin1"]
 }
